@@ -1,0 +1,498 @@
+/* --- Variables de Paleta Monocromática --- */
+:root {
+    --plomo-oscuro: #212529;   /* Casi negro (bg-dark de Bootstrap) */
+    --plomo-medio: #495057;    /* Gris carbón */
+    --plomo-claro: #e9ecef;    /* Gris muy suave (bg-light de Bootstrap) */
+    --plomo-borde: #ced4da;    /* Gris para bordes */
+    --blanco-puro: #ffffff;
+    --silver-text: #adb5bd;    /* Gris plateado para textos secundarios en fondo oscuro */
+}
+
+/* --- Estilos Generales --- */
+body {
+    background-color: var(--blanco-puro);
+    color: var(--plomo-oscuro);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía limpia */
+}
+
+h1, h2, h3, h4, h5 {
+    letter-spacing: 1px;
+}
+
+/* Clases de utilidad de color personalizadas */
+.bg-plomo-claro { background-color: var(--plomo-claro); }
+.text-plomo-oscuro { color: var(--plomo-oscuro); }
+.text-silver { color: var(--silver-text); }
+.bg-black { background-color: #000000; } /* Para el footer */
+
+/* --- Navegación --- */
+.navbar {
+    border-bottom: 1px solid var(--plomo-medio);
+}
+
+.logotipo {
+    height: 50px; /* Ajuste de tamaño */
+    width: auto;
+}
+
+/* Efecto hover blanco puro en links */
+.navbar-nav .nav-link {
+    transition: color 0.3s;
+}
+.navbar-nav .nav-link:hover {
+    color: var(--blanco-puro) !important;
+}
+
+/* Dropdown Plomo */
+.dropdown-menu {
+    background-color: var(--plomo-oscuro);
+    border: 1px solid var(--plomo-medio);
+}
+.dropdown-item {
+    color: var(--silver-text);
+}
+.dropdown-item:hover {
+    background-color: var(--plomo-medio);
+    color: var(--blanco-puro);
+}
+
+/* --- Hero Carousel (Videos) --- */
+.carousel-item video {
+    height: 85vh;
+    width: 100%;
+    object-fit: cover;
+    /* Filtro para unificar los videos a una estética fría/ploma */
+    filter: brightness(0.5) saturate(0.2) contrast(1.2);
+}
+
+.carousel-caption {
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.7); /* Mayor legibilidad */
+}
+
+/* --- Sección Quiénes Somos (Marcas) --- */
+.txt-p {
+    max-width: 750px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* Reemplazamos auto-group manual por row/col de Bootstrap */
+.auto-1 {
+    text-align: center;
+}
+
+.img-container {
+    width: 100%;
+    height: 130px; /* Altura fija */
+    background-color: var(--blanco-puro);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.img-container:hover {
+    transform: translateY(-5px);
+    background-color: var(--plomo-claro);
+}
+
+.auto-1 img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* Convertir logos a blanco y negro */
+    filter: grayscale(1);
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.auto-1:hover img {
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+.auto-1 h3 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 15px;
+    text-transform: uppercase;
+}
+
+/* --- Estilos para la sección Servicios Parallax --- */
+
+.bg-servicios-parallax {
+    position: relative;
+    /* Asegúrate de subir tu imagen a la carpeta img/ */
+    background-image: url('./img/servicios.jpg'); 
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed; /* ESTO HACE EL EFECTO ESTÁTICO */
+    z-index: 1;
+}
+
+/* Capa oscura sobre la imagen para legibilidad */
+.bg-servicios-parallax::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Oscurece la imagen un 70% */
+    z-index: -1;
+    filter: grayscale(1); /* Imagen de fondo 100% monocromática */
+}
+
+/* Efecto de sombra para el título principal */
+.text-shadow {
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 1);
+}
+
+/* Títulos y textos plateados claros para contraste */
+.text-silver {
+    color: #f8f9fa !important;
+}
+
+/* --- Efecto Glassmorphism (Cristal) para las tarjetas --- */
+
+.bg-glass {
+    background: rgba(255, 255, 255, 0.05); /* Fondo muy sutil */
+    backdrop-filter: blur(8px); /* Efecto de desenfoque */
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+    border-radius: 25px;
+}
+
+.border-plomo-light {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Contenedor del icono */
+.icon-shape {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.4s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- Efectos Hover --- */
+
+.card-servicio:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.15); /* Se aclara sutilmente */
+    border-color: rgba(255, 255, 255, 0.3) ;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.card-servicio:hover .icon-shape {
+    background: #ffffff;
+    transform: rotateY(360deg);
+}
+
+.card-servicio:hover .icon-shape i {
+    color: #000000; /* El icono se vuelve negro al resaltar */
+}
+
+/* Espaciado de letras para títulos */
+.ls-wide {
+    letter-spacing: 4px;
+}
+
+/* --- Secciones Alternas (Catalogo) --- */
+/* Espaciado de letras para títulos de lujo */
+.ls-wide {
+    letter-spacing: 4px;
+    font-size: 0.85rem;
+}
+
+.fw-black {
+    font-weight: 900;
+}
+
+/* Contenedor de la tarjeta de video */
+.card-category {
+    position: relative;
+    height: 450px; /* Altura elegante para escritorio */
+    border-radius: 1.5rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    border: 1px solid #dee2e6;
+}
+
+/* El video se adapta al contenedor */
+.video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    filter: grayscale(1) brightness(0.5); /* Filtro Plomo/Oscuro */
+    transition: filter 0.6s ease, transform 0.6s ease;
+}
+
+/* Capa oscura para legibilidad */
+.category-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    color: white;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+    transition: background 0.4s ease;
+}
+
+.category-overlay h3 {
+    letter-spacing: 3px;
+    font-size: 1.75rem;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+/* Botón que aparece en el hover */
+.btn-ver-mas {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 10px 25px;
+    border: 1.5px solid white;
+    border-radius: 50px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+/* --- Efectos Hover --- */
+.card-category:hover {
+    transform: translateY(-8px);
+}
+
+.card-category:hover .video-bg {
+    filter: grayscale(0.4) brightness(0.7); /* Se aclara y recupera algo de color */
+    transform: translate(-50%, -50%) scale(1.05); /* Zoom suave al video */
+}
+
+.card-category:hover .category-overlay {
+    background: rgba(0,0,0,0.3); /* Se vuelve más clara la capa negra */
+}
+
+.card-category:hover .btn-ver-mas {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Secciones Alternas (Zig-Zag) --- */
+.section-img {
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    /* Filtro plomo para las imágenes de sección */
+    filter: grayscale(0.5) contrast(1.1);
+}
+
+/* --- Tarjetas del Catálogo --- */
+.card-auto {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border-radius: 15px;
+    overflow: hidden; /* Importante para el zoom de la imagen */
+}
+
+.card-auto:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.15) !important;
+}
+
+/* Contenedor de imagen con zoom */
+.card-auto .card-img-top {
+    height: 230px;
+    object-fit: cover;
+    filter: grayscale(0.6) brightness(0.9); /* Un poco gris por defecto */
+    transition: all 0.6s ease;
+}
+
+.card-auto:hover .card-img-top {
+    filter: grayscale(0) brightness(1); /* Color real al pasar el mouse */
+    transform: scale(1.1); /* Efecto de acercamiento */
+}
+
+/* Badge personalizado */
+.badge {
+    z-index: 2;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* Botón con efecto de brillo */
+.btn-plomo {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--plomo-oscuro);
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-plomo:hover {
+    background-color: #000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Líneas de precio */
+.border-top.border-bottom {
+    border-color: rgba(0,0,0,0.05) !important;
+}
+
+/* --- Sección Contactos --- */
+.icon-box-white {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(255, 255, 255, 0.05); /* Muy sutil */
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blanco-puro);
+    font-size: 1.3rem;
+}
+
+/* Inputs personalizados Plomo/Blanco */
+.custom-input {
+    border: 2px solid var(--plomo-claro);
+    background-color: #fcfcfc;
+    padding: 15px;
+    border-radius: 8px;
+    color: var(--plomo-oscuro);
+}
+
+.custom-input:focus {
+    border-color: var(--plomo-medio);
+    box-shadow: none;
+    background-color: var(--blanco-puro);
+}
+
+/* --- Botones Personalizados (Plomo) --- */
+.btn-plomo {
+    background-color: var(--plomo-oscuro);
+    color: var(--blanco-puro);
+    border: 1px solid var(--plomo-oscuro);
+    border-radius: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 12px 24px;
+    transition: all 0.3s;
+}
+
+.btn-plomo:hover {
+    background-color: var(--plomo-medio);
+    border-color: var(--plomo-medio);
+    color: var(--blanco-puro);
+    transform: translateY(-1px);
+}
+
+/* Botón Outline (Fondo blanco, borde plomo) */
+.btn-outline-plomo {
+    background-color: transparent;
+    color: var(--plomo-oscuro);
+    border: 2px solid var(--plomo-oscuro);
+    border-radius: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-outline-plomo:hover {
+    background-color: var(--plomo-oscuro);
+    color: var(--blanco-puro);
+}
+
+/* --- Footer --- */
+/* Mejora de los textos plateados para que no se pierdan en el negro */
+.text-silver {
+    color: #a0a0a0 ;
+}
+
+/* Transición suave para todos los enlaces del footer */
+.footer-modern a {
+    transition: all 0.3s ease;
+}
+
+/* Estilo del input del Newsletter en el footer */
+.footer-modern .form-control {
+    background-color: #1a1a1a; /* Un plomo muy oscuro */
+    border-color: #333;
+    color: white;
+}
+
+.footer-modern .form-control:focus {
+    border-color: #eee ; /* Brillo blanco al escribir */
+    box-shadow: none;
+}
+
+/* Efecto hover-white refinado */
+.hover-white:hover {
+    color: #ffffff ;
+    transform: translateX(3px); /* Desplazamiento sutil a la derecha */
+}
+
+/* Para los iconos sociales, evitar que se desplacen a la derecha */
+.social-links a.hover-white:hover {
+    transform: translateY(-3px); /* Los iconos suben, no se mueven a la derecha */
+}
+
+/* Línea divisoria más sutil */
+hr.border-secondary {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo{
+    height: 100px;
+}
+
+/* redes sociales */
+.social-sidebar {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%); /* Centrado vertical */
+  background-color: #2c2c2c;   /* Plomo oscuro */
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+  z-index: 9999;
+}
+
+.social-item {
+  color: #FFFFFF;              /* Blanco */
+  font-size: 1.5rem;           /* Tamaño del icono */
+  margin: 12px 5px;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Efecto al pasar el mouse */
+.social-item:hover {
+  color: #bdc3c7;              /* Plomo claro (Silver) */
+  transform: scale(1.2);       /* Ligero aumento de tamaño */
+}
